@@ -1,0 +1,7 @@
+out/*
+!out/cases-heldout-memory.json
+!out/cases-heldout-baseline.json
+!out/score.json
+.datapack
+node_modules
+.env

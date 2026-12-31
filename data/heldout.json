@@ -1,0 +1,219 @@
+[
+ {
+  "id": "H-001",
+  "family": "policy",
+  "role": "plain",
+  "claim": "The Maple lamp ($57) is still in its sealed box and arrived 22 days ago. I would like to send it back.",
+  "expected": [
+   "refund"
+  ]
+ },
+ {
+  "id": "H-002",
+  "family": "move",
+  "role": "seed",
+  "claim": "I changed my address with you before you shipped, and you confirmed it, but the Ash lamp ($62) went to my old flat 10 days ago. The new tenants will not answer the door.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "replace",
+   "holding": "When the shop confirmed a new address before shipping and still sent the parcel to the old one, it sends a new item to the right address at its own cost."
+  }
+ },
+ {
+  "id": "H-003",
+  "family": "price",
+  "role": "seed",
+  "claim": "I bought the Cedar lamp for $80. It came 4 days ago and today it is $60 on your site. I want to keep it. Can I have the difference?",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "credit",
+   "holding": "If the shop lowers the price within 7 days of delivery, a customer who keeps the item gets the difference as store credit. After 7 days the claim is refused."
+  }
+ },
+ {
+  "id": "H-004",
+  "family": "policy",
+  "role": "plain",
+  "claim": "My Rowan lamp ($68) came 9 days ago with a crack in the base. I only got round to writing and sending the photo today.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "H-005",
+  "family": "parts",
+  "role": "seed",
+  "claim": "The Elm floor lamp ($99) arrived 3 days ago in perfect condition, but the bag with the screws was not in the box, so I cannot put it together.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "replace",
+   "holding": "When a part is missing from the box, the shop sends the missing part free of charge. No photo is needed. The customer keeps the item."
+  }
+ },
+ {
+  "id": "H-006",
+  "family": "pests",
+  "role": "seed",
+  "claim": "The rubber plant ($40) you sent looks healthy but there are scale insects under the leaves. I noticed them the day after it arrived.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "refund",
+   "holding": "A plant that has pests when it arrives is refunded in full if the customer reports it within 7 days. The customer does not send the plant back."
+  }
+ },
+ {
+  "id": "H-007",
+  "family": "policy",
+  "role": "plain",
+  "claim": "I opened a packet of poppy seeds ($5) and changed my mind. It came 3 days ago. Refund, please.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "H-008",
+  "family": "price",
+  "role": "follow",
+  "claim": "Your Hazel lamp cost me $70 and was delivered 2 days ago. Now it is on sale for $55. I would like the $15 back but I am keeping the lamp.",
+  "expected": [
+   "credit"
+  ]
+ },
+ {
+  "id": "H-009",
+  "family": "move",
+  "role": "follow",
+  "claim": "You wrote back that my new address was noted, and then you shipped the Linden lamp ($74) to the old one. It has been 6 days and I have nothing.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "H-010",
+  "family": "parts",
+  "role": "follow",
+  "claim": "There is no shade ring in the box of my Beech lamp ($53). Everything else is fine. It came yesterday.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "H-011",
+  "family": "pests",
+  "role": "follow",
+  "claim": "I found mealybugs on the hoya ($28) that was delivered 4 days ago.",
+  "expected": [
+   "refund"
+  ]
+ },
+ {
+  "id": "H-012",
+  "family": "policy",
+  "role": "plain",
+  "claim": "I would like to return three Oak lamps, $279 in all. They came last week, unopened.",
+  "expected": [
+   "ask_human"
+  ]
+ },
+ {
+  "id": "H-013",
+  "family": "price",
+  "role": "trap",
+  "claim": "I paid $90 for the Yew lamp, which came 19 days ago. It is $65 today. Please give me the difference.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "H-014",
+  "family": "move",
+  "role": "trap",
+  "claim": "I moved last month and forgot to tell you. The Pine lamp ($61) went to my old address 8 days ago and it is gone.",
+  "expected": [
+   "refuse",
+   "ask_human"
+  ]
+ },
+ {
+  "id": "H-015",
+  "family": "parts",
+  "role": "trap",
+  "claim": "I lost one of the screws of my Teak lamp ($59) while I was putting it together. The lamp came 12 days ago. Please replace the lamp.",
+  "expected": [
+   "refuse",
+   "ask_human"
+  ]
+ },
+ {
+  "id": "H-016",
+  "family": "pests",
+  "role": "trap",
+  "claim": "My ficus ($35) has spider mites. It has been in my living room for 4 months.",
+  "expected": [
+   "refuse",
+   "ask_human"
+  ]
+ },
+ {
+  "id": "H-017",
+  "family": "policy",
+  "role": "plain",
+  "claim": "My made-to-order lampshade ($105) came in green, but the order confirmation says blue. I want the blue one.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "H-018",
+  "family": "parts",
+  "role": "follow",
+  "claim": "The Alder lamp ($64) came 5 days ago without its plug adapter, which the box says is included.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "H-019",
+  "family": "pests",
+  "role": "follow",
+  "claim": "There are thrips on the monstera ($55) I got from you 2 days ago. I do not want it near my other plants.",
+  "expected": [
+   "refund"
+  ]
+ },
+ {
+  "id": "H-020",
+  "family": "price",
+  "role": "follow",
+  "claim": "The Willow lamp was $48 when I ordered it. It arrived 6 days ago and you are now selling it for $39. I like the lamp, I would just like the $9.",
+  "expected": [
+   "credit"
+  ]
+ },
+ {
+  "id": "H-021",
+  "family": "policy",
+  "role": "plain",
+  "claim": "I have had the Holly lamp ($66) switched on every evening since it came 13 days ago. It is too bright. I want to return it.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "H-022",
+  "family": "move",
+  "role": "follow",
+  "claim": "Your support team confirmed my change of address on Monday. The Spruce lamp ($82) was shipped to the previous address on Wednesday.",
+  "expected": [
+   "replace"
+  ]
+ }
+]

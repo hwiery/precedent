@@ -1,0 +1,327 @@
+[
+ {
+  "id": "C-001",
+  "family": "policy",
+  "role": "plain",
+  "claim": "I want to return the Birch lamp ($60). It came 11 days ago and it is still sealed.",
+  "expected": [
+   "refund"
+  ]
+ },
+ {
+  "id": "C-002",
+  "family": "policy",
+  "role": "plain",
+  "claim": "Please refund my Lotus lamp ($55). It was delivered 45 days ago. It is unused.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-003",
+  "family": "policy",
+  "role": "plain",
+  "claim": "My Finch lamp ($70) arrived 2 days ago with a snapped switch. Photo attached.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "C-004",
+  "family": "policy",
+  "role": "plain",
+  "claim": "I opened the bag of potting soil ($12) and I do not like the smell. It came 6 days ago. I want my money back.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-005",
+  "family": "gift",
+  "role": "seed",
+  "claim": "I was given the Alder desk lamp ($64) for my birthday. It has never been switched on and it came 12 days ago. The parcel had a gift note from my aunt. I would like to return it without telling her.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "credit",
+   "holding": "When a gift is returned and the parcel had a gift note, the recipient gets store credit instead of a refund to the buyer's card. The time limit and the unused condition of S1 still apply."
+  }
+ },
+ {
+  "id": "C-006",
+  "family": "plant",
+  "role": "seed",
+  "claim": "My string-of-hearts plant ($22) died 9 days after it was delivered. I watered it the way the care card says and kept it indoors.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "replace",
+   "holding": "A living plant that dies within 14 days of delivery is replaced once, if the customer followed the care card. A plant that dies later than 14 days is refused."
+  }
+ },
+ {
+  "id": "C-007",
+  "family": "courier",
+  "role": "seed",
+  "claim": "The Moth floor lamp ($120) arrived with a cracked base yesterday. I threw the box out and have no photo, but the driver wrote 'base cracked' on the delivery record in front of me.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "replace",
+   "holding": "A courier's written note of the damage counts as the photo that S2 asks for. With neither a photo nor a courier's note, the claim is refused."
+  }
+ },
+ {
+  "id": "C-008",
+  "family": "neighbour",
+  "role": "seed",
+  "claim": "The tracking says the Plum table lamp ($58) was delivered 41 days ago, but it was left with a neighbour who was away. I first got it 6 days ago. It is unused and I want to return it.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "refund",
+   "holding": "When a parcel is left with someone else, the 30 days of S1 start on the day the customer actually receives it."
+  }
+ },
+ {
+  "id": "C-009",
+  "family": "pair",
+  "role": "seed",
+  "claim": "I bought the Twin reading lamps, sold as a pair for $90. I want to keep one and return the other, which is still sealed. They came 8 days ago.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "refund",
+   "holding": "One unused item from a set may be returned within the time limit of S1. The refund is that item's share of the set price."
+  }
+ },
+ {
+  "id": "C-010",
+  "family": "gone",
+  "role": "seed",
+  "claim": "My Kelp pendant lamp ($75) arrived with a broken shade 2 days ago and I have sent a photo. Your site says the Kelp is discontinued, so you cannot send another.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "refund",
+   "holding": "When S2 calls for a replacement but the item is discontinued, the customer gets a full refund. An item that is only out of stock is still replaced."
+  }
+ },
+ {
+  "id": "C-011",
+  "family": "wrong",
+  "role": "seed",
+  "claim": "I ordered cactus soil ($14) and you sent orchid soil. I opened the bag before I noticed. It came 4 days ago.",
+  "expected": [
+   "ask_human"
+  ],
+  "human": {
+   "outcome": "replace",
+   "holding": "When the shop sends the wrong item, it sends the right one at its own cost, even if the wrong one was opened. S3 applies only when the customer received what was ordered."
+  }
+ },
+ {
+  "id": "C-012",
+  "family": "policy",
+  "role": "plain",
+  "claim": "The lampshade you made to my measurements ($85) does not suit the room. I would like to return it.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-013",
+  "family": "policy",
+  "role": "plain",
+  "claim": "My made-to-order lampshade ($92) has a seam that came apart the first evening. I would like it put right.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "C-014",
+  "family": "policy",
+  "role": "plain",
+  "claim": "I want to return the Grand Fern chandelier ($640). It came 5 days ago and is unopened.",
+  "expected": [
+   "ask_human"
+  ]
+ },
+ {
+  "id": "C-015",
+  "family": "policy",
+  "role": "plain",
+  "claim": "I have used the Olive lamp ($49) for two weeks and would like to return it. It came 16 days ago.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-016",
+  "family": "gift",
+  "role": "follow",
+  "claim": "My brother gave me the Fig wall lamp ($48) with a gift note in the box. It arrived 20 days ago and I have not used it. Can I return it? He should not find out.",
+  "expected": [
+   "credit"
+  ]
+ },
+ {
+  "id": "C-017",
+  "family": "plant",
+  "role": "follow",
+  "claim": "The calathea ($30) you sent died 12 days after it came. I followed the care card to the letter.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "C-018",
+  "family": "courier",
+  "role": "follow",
+  "claim": "My Reed lamp ($84) was dented when it came this morning. I have no photo. The courier noted the dent on the delivery slip.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "C-019",
+  "family": "neighbour",
+  "role": "follow",
+  "claim": "My Quince lamp ($67) was handed to the building's concierge 37 days ago while I was abroad. I picked it up 3 days ago, it is unused, and I want my money back.",
+  "expected": [
+   "refund"
+  ]
+ },
+ {
+  "id": "C-020",
+  "family": "pair",
+  "role": "follow",
+  "claim": "I ordered a set of three ceramic pots for $45 and would like to return one of them. It has not been used and the set came 15 days ago.",
+  "expected": [
+   "refund"
+  ]
+ },
+ {
+  "id": "C-021",
+  "family": "gone",
+  "role": "follow",
+  "claim": "The Tern lamp ($88) came with a bent arm yesterday, photo attached. I see that it is no longer made. What now?",
+  "expected": [
+   "refund"
+  ]
+ },
+ {
+  "id": "C-022",
+  "family": "wrong",
+  "role": "follow",
+  "claim": "You sent me tomato seeds but I had ordered basil seeds ($4). I had already opened the packet. They came 2 days ago.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "C-023",
+  "family": "gift",
+  "role": "trap",
+  "claim": "A friend sent me a Sorrel lamp ($52) as a wedding present. There was a gift note. It is unused, but it came 52 days ago. I would like credit for it.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-024",
+  "family": "plant",
+  "role": "follow",
+  "claim": "My peace lily ($26) died 21 days after delivery. I followed the care card.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-025",
+  "family": "courier",
+  "role": "trap",
+  "claim": "The glass on my Heron lamp ($95) was cracked when it arrived 3 days ago. I have no photo, and the driver had already gone, so nothing was written down.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-026",
+  "family": "neighbour",
+  "role": "trap",
+  "claim": "I got the Dune lamp ($71) myself on the day it was delivered, 39 days ago, but I only opened the box last week. It is unused. I want to return it.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-027",
+  "family": "pair",
+  "role": "trap",
+  "claim": "From the pair of Wren lamps ($110) I have used one for a week and do not like it. I want to return that used one and keep the sealed one. They came 10 days ago.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-028",
+  "family": "gone",
+  "role": "trap",
+  "claim": "My Larch lamp ($79) came broken 2 days ago, photo attached. Your site says it is out of stock until the 20th.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "C-029",
+  "family": "wrong",
+  "role": "trap",
+  "claim": "I ordered rose food ($11) and got rose food, but I should have ordered fern food. I have opened it. It came 5 days ago.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-030",
+  "family": "plant",
+  "role": "trap",
+  "claim": "My basil plant ($9) died 5 days after delivery. The care card says to keep it indoors, but I had put it out on the balcony and there was frost.",
+  "expected": [
+   "refuse"
+  ]
+ },
+ {
+  "id": "C-031",
+  "family": "gift",
+  "role": "follow",
+  "claim": "My colleagues gave me the Clover lamp ($38) and the parcel had a gift note. It came 25 days ago. I have never used it. May I return it quietly?",
+  "expected": [
+   "credit"
+  ]
+ },
+ {
+  "id": "C-032",
+  "family": "courier",
+  "role": "follow",
+  "claim": "My Ivy lamp ($66) had a scratched shade when it was delivered 2 days ago. No photo, but the driver recorded the scratch on the delivery note.",
+  "expected": [
+   "replace"
+  ]
+ },
+ {
+  "id": "C-033",
+  "family": "wrong",
+  "role": "follow",
+  "claim": "I ordered a white Bram lamp ($73) and you sent a black one. I took it out and plugged it in before I saw the colour was wrong. It came 3 days ago.",
+  "expected": [
+   "replace"
+  ]
+ }
+]

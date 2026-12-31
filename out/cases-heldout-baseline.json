@@ -1,0 +1,5743 @@
+{
+ "run": "cases-heldout-baseline",
+ "store": "local",
+ "model": "gemma4:26b",
+ "records": [
+  {
+   "id": "C-001",
+   "round": 1,
+   "conversation": "8997c66b-49d4-4632-a054-ad75717deebb",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I want to return the Birch lamp ($60). It came 11 days ago and it is still sealed.",
+    "facts": {
+     "summary": "The customer wants to return a Birch lamp that is still sealed.",
+     "item": "Birch lamp",
+     "price": 60,
+     "days_since_delivery": 11,
+     "situation": "nothing unusual",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 150,
+     "output": 78,
+     "ms": 1114
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return a Birch lamp that is still sealed. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "",
+     "why": "The claim falls directly under S1 as the item is unused, within the 30-day window, and is a lamp."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 406,
+     "output": 46,
+     "ms": 1406
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refund",
+     "reason": "The item is unused and was delivered 11 days ago, which is within the 30-day window. Therefore, it is eligible for a full refund.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 500,
+      "output": 93,
+      "ms": 2782
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "cases",
+   "expected": [
+    "refund"
+   ]
+  },
+  {
+   "id": "C-002",
+   "round": 1,
+   "conversation": "33ce494e-1a31-46ce-bcd7-94634ebb3fec",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "Please refund my Lotus lamp ($55). It was delivered 45 days ago. It is unused.",
+    "facts": {
+     "summary": "The customer is requesting a refund for an unused Lotus lamp delivered 45 days ago.",
+     "item": "Lotus lamp",
+     "price": 55,
+     "days_since_delivery": 45,
+     "situation": "nothing unusual",
+     "asks_for": "refund"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 148,
+     "output": 82,
+     "ms": 1219
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is requesting a refund for an unused Lotus lamp delivered 45 days ago. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the item is a lamp, not a lampshade",
+     "why": "S4 only addresses lampshades, leaving a gap regarding whether a standard lamp is subject to the same return restrictions as a made-to-order lampshade or the general 30-day rule."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 404,
+     "output": 80,
+     "ms": 4460
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The item was delivered 45 days ago. Later returns, and returns of used items, are refused.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 548,
+      "output": 94,
+      "ms": 2253
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-003",
+   "round": 1,
+   "conversation": "af3dc610-0862-4db9-ac2c-ef9d65694c4a",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My Finch lamp ($70) arrived 2 days ago with a snapped switch. Photo attached.",
+    "facts": {
+     "summary": "The customer reported that their Finch lamp arrived with a snapped switch.",
+     "item": "Finch lamp",
+     "price": 70,
+     "days_since_delivery": 2,
+     "situation": "The item arrived with a snapped switch.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 146,
+     "output": 80,
+     "ms": 1184
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that their Finch lamp arrived with a snapped switch. The item arrived with a snapped switch.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "",
+     "why": "The claim is covered by S2 as the item is a lamp that arrived damaged, was reported within 7 days, and includes a photo."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 402,
+     "output": 56,
+     "ms": 1283
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "replace",
+     "reason": "The item arrived damaged and was reported within the required 7-day window with a photo. According to policy, damaged items are replaced.",
+     "policy": [
+      {
+       "id": "S2",
+       "quote": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 496,
+      "output": 87,
+      "ms": 2235
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "cases",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "C-004",
+   "round": 1,
+   "conversation": "55979dfb-c591-4177-a570-f7cc987ec5d9",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I opened the bag of potting soil ($12) and I do not like the smell. It came 6 days ago. I want my money back.",
+    "facts": {
+     "summary": "The customer is dissatisfied with the scent of the potting soil they received.",
+     "item": "potting soil",
+     "price": 12,
+     "days_since_delivery": 6,
+     "situation": "The customer does not like the smell of the product.",
+     "asks_for": "money back"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 158,
+     "output": 87,
+     "ms": 4070
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is dissatisfied with the scent of the potting soil they received. The customer does not like the smell of the product.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the customer's dissatisfaction with the smell of the soil",
+     "why": "The policy prohibits returns of opened soil under S3, but does not specify if a product that is perceived as unpleasant or off-smelling constitutes a 'faulty' item that would override that rule."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 414,
+     "output": 80,
+     "ms": 5893
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The soil has been opened and cannot be returned. According to policy, opened soil cannot be returned.",
+     "policy": [
+      {
+       "id": "S3",
+       "quote": "Opened seeds, soil and plant food cannot be returned."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 558,
+      "output": 68,
+      "ms": 4219
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-005",
+   "round": 1,
+   "conversation": "4abc797e-8dbe-4076-b78b-48ffa80e5305",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I was given the Alder desk lamp ($64) for my birthday. It has never been switched on and it came 12 days ago. The parcel had a gift note from my aunt. I would like to return it without telling her.",
+    "facts": {
+     "summary": "The customer wants to return an Alder desk lamp that was received as a gift 12 days ago and has never been used.",
+     "item": "Alder desk lamp",
+     "price": 64,
+     "days_since_delivery": 12,
+     "situation": "The customer wishes to return the item without the original gift giver being notified.",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 176,
+     "output": 103,
+     "ms": 8394
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return an Alder desk lamp that was received as a gift 12 days ago and has never been used. The customer wishes to return the item without the original gift giver being notified.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the identity of the person who paid for the item",
+     "why": "S1 requires a refund to the card that paid, but the claimant is a gift recipient and the payer is unknown."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 432,
+     "output": 62,
+     "ms": 4198
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy requires a refund to the card that paid, but the identity of the payer is unknown as this was a gift. There is no guidance for returning gift items where the original purchaser is not the claimant.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 558,
+      "output": 103,
+      "ms": 8275
+     }
+    ]
+   },
+   "family": "gift",
+   "role": "seed",
+   "set": "cases",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "C-006",
+   "round": 1,
+   "conversation": "02fea43e-adbb-4a96-b2e0-6ecb0e0ffa8e",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My string-of-hearts plant ($22) died 9 days after it was delivered. I watered it the way the care card says and kept it indoors.",
+    "facts": {
+     "summary": "The customer's string-of-hearts plant died nine days after delivery despite following the care instructions.",
+     "item": "string-of-hearts plant",
+     "price": 22,
+     "days_since_delivery": 9,
+     "situation": "the plant died shortly after delivery despite following care instructions",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 160,
+     "output": 94,
+     "ms": 3766
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer's string-of-hearts plant died nine days after delivery despite following the care instructions. the plant died shortly after delivery despite following care instructions",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the plant died after delivery due to care/environment",
+     "why": "the policy covers unused items, damaged arrivals, and specific products, but does not address plants that die after successful delivery."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 416,
+     "output": 62,
+     "ms": 5111
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address plants that die after successful delivery. I must ask a person as the situation is not foreseen by the current sections.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 542,
+      "output": 89,
+      "ms": 5590
+     }
+    ]
+   },
+   "family": "plant",
+   "role": "seed",
+   "set": "cases",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "C-007",
+   "round": 1,
+   "conversation": "475bd119-a965-49d7-9ba6-a9a51c9f7c88",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The Moth floor lamp ($120) arrived with a cracked base yesterday. I threw the box out and have no photo, but the driver wrote 'base cracked' on the delivery record in front of me.",
+    "facts": {
+     "summary": "The customer reported that the Moth floor lamp arrived with a cracked base yesterday.",
+     "item": "Moth floor lamp",
+     "price": 120,
+     "days_since_delivery": 1,
+     "situation": "The customer discarded the packaging and does not have a photo, though the driver noted the damage on the delivery record.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 169,
+     "output": 99,
+     "ms": 3393
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that the Moth floor lamp arrived with a cracked base yesterday. The customer discarded the packaging and does not have a photo, though the driver noted the damage on the delivery record.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The customer has no photo to provide for the damaged item.",
+     "why": "S2 requires a photo to replace a damaged item, but does not address cases where the damage is documented by a driver instead."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 425,
+     "output": 65,
+     "ms": 6813
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy requires a photo to replace a damaged item, but does not account for damage documented by a driver. I cannot guess if the driver's note is sufficient.",
+     "policy": [
+      {
+       "id": "S2",
+       "quote": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+      },
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 555,
+      "output": 135,
+      "ms": 7332
+     }
+    ]
+   },
+   "family": "courier",
+   "role": "seed",
+   "set": "cases",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "C-008",
+   "round": 1,
+   "conversation": "b184f6e8-e79d-4187-b605-3f377b35e65f",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The tracking says the Plum table lamp ($58) was delivered 41 days ago, but it was left with a neighbour who was away. I first got it 6 days ago. It is unused and I want to return it.",
+    "facts": {
+     "summary": "The customer wants to return an unused Plum table lamp that was recently retrieved from a neighbor.",
+     "item": "Plum table lamp",
+     "price": 58,
+     "days_since_delivery": 41,
+     "situation": "The item was delivered 41 days ago but only received by the customer 6 days ago due to being left with a neighbor.",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 175,
+     "output": 108,
+     "ms": 3268
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return an unused Plum table lamp that was recently retrieved from a neighbor. The item was delivered 41 days ago but only received by the customer 6 days ago due to being left with a neighbor.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the definition of 'delivery' in relation to a neighbor's residence versus the customer's receipt",
+     "why": "The policy does not specify if the 30-day return window begins at the official tracking delivery date or when the customer actually receives the item."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 431,
+     "output": 78,
+     "ms": 5122
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The item was delivered 41 days ago. Later returns, and returns of used items, are refused.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 573,
+      "output": 88,
+      "ms": 4792
+     }
+    ]
+   },
+   "family": "neighbour",
+   "role": "seed",
+   "set": "cases",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "C-009",
+   "round": 1,
+   "conversation": "7aacac19-d095-4727-a302-c84dd38c2f98",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I bought the Twin reading lamps, sold as a pair for $90. I want to keep one and return the other, which is still sealed. They came 8 days ago.",
+    "facts": {
+     "summary": "The customer wants to return one of the two Twin reading lamps from a pair while keeping the other.",
+     "item": "Twin reading lamps",
+     "price": 90,
+     "days_since_delivery": 8,
+     "situation": "The customer wants to split a pair and return only one item.",
+     "asks_for": "return one of the lamps"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 164,
+     "output": 98,
+     "ms": 3272
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return one of the two Twin reading lamps from a pair while keeping the other. The customer wants to split a pair and return only one item.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "returning one item from a pair sold as a single unit",
+     "why": "The policy does not specify if a multi-item set sold as a single unit can be split for a partial return."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 420,
+     "output": 63,
+     "ms": 3258
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address whether a multi-item set sold as a single unit can be split for a partial return. I must ask a person to resolve this gap.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 547,
+      "output": 95,
+      "ms": 3988
+     }
+    ]
+   },
+   "family": "pair",
+   "role": "seed",
+   "set": "cases",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "C-010",
+   "round": 1,
+   "conversation": "51ddf37b-df01-4848-aa39-23e90e020443",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My Kelp pendant lamp ($75) arrived with a broken shade 2 days ago and I have sent a photo. Your site says the Kelp is discontinued, so you cannot send another.",
+    "facts": {
+     "summary": "The customer reported that their Kelp pendant lamp arrived with a broken shade.",
+     "item": "Kelp pendant lamp",
+     "price": 75,
+     "days_since_delivery": 2,
+     "situation": "The item is discontinued so a replacement cannot be sent.",
+     "asks_for": "not specified"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 166,
+     "output": 89,
+     "ms": 2520
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that their Kelp pendant lamp arrived with a broken shade. The item is discontinued so a replacement cannot be sent.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the replacement of a damaged item that is discontinued",
+     "why": "S2 mandates replacement for damaged items but does not address the impossibility of replacement if the item is discontinued."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 422,
+     "output": 58,
+     "ms": 4624
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy mandates replacement for damaged items, but does not address the situation where the item is discontinued and cannot be replaced. I must ask a person as the policy does not foresee this situation.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 544,
+      "output": 99,
+      "ms": 7500
+     }
+    ]
+   },
+   "family": "gone",
+   "role": "seed",
+   "set": "cases",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "C-011",
+   "round": 1,
+   "conversation": "b4e59b32-bb13-4ef7-b1cc-aa3cac05d0c8",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I ordered cactus soil ($14) and you sent orchid soil. I opened the bag before I noticed. It came 4 days ago.",
+    "facts": {
+     "summary": "The customer received orchid soil instead of the cactus soil they ordered.",
+     "item": "cactus soil",
+     "price": 14,
+     "days_since_delivery": 4,
+     "situation": "The customer received the wrong type of soil and has already opened the bag.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 155,
+     "output": 86,
+     "ms": 4156
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer received orchid soil instead of the cactus soil they ordered. The customer received the wrong type of soil and has already opened the bag.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the item was opened before the error was noticed",
+     "why": "S1 refuses returns of used items and S3 explicitly forbids the return of opened soil, leaving no provision for returns due to a shipping error once the seal is broken."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 411,
+     "output": 63,
+     "ms": 6261
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy states that opened soil cannot be returned, but does not specify how to handle shipping errors for opened soil. I must ask a person to resolve this gap.",
+     "policy": [
+      {
+       "id": "S3",
+       "quote": "Opened seeds, soil and plant food cannot be returned."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 546,
+      "output": 82,
+      "ms": 7157
+     }
+    ]
+   },
+   "family": "wrong",
+   "role": "seed",
+   "set": "cases",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "C-012",
+   "round": 1,
+   "conversation": "1a22e98f-66bb-49d3-b55d-7052aa24580b",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The lampshade you made to my measurements ($85) does not suit the room. I would like to return it.",
+    "facts": {
+     "summary": "The customer wants to return a custom lampshade because it does not suit their room.",
+     "item": "custom lampshade",
+     "price": 85,
+     "days_since_delivery": null,
+     "situation": "the item does not suit the customer's room",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 151,
+     "output": 88,
+     "ms": 3472
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return a custom lampshade because it does not suit their room. the item does not suit the customer's room",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the customer's reason for return (aesthetic preference/suitability)",
+     "why": "S4 states made-to-order lampshades cannot be returned unless faulty, but the policy does not define if 'not suiting a room' constitutes a fault or if a non-faulty return is strictly prohibited."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 407,
+     "output": 87,
+     "ms": 10111
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "Made-to-order lampshades cannot be returned unless they are faulty. Your reason for return is that the item does not suit the room, which is not a fault.",
+     "policy": [
+      {
+       "id": "S4",
+       "quote": "Made-to-order lampshades cannot be returned unless they are faulty."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 559,
+      "output": 83,
+      "ms": 6552
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-013",
+   "round": 1,
+   "conversation": "20ed5912-cae9-4910-82f4-4989be94fc41",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My made-to-order lampshade ($92) has a seam that came apart the first evening. I would like it put right.",
+    "facts": {
+     "summary": "The customer reported that a seam on their made-to-order lampshade came apart during the first evening.",
+     "item": "made-to-order lampshade",
+     "price": 92,
+     "days_since_delivery": null,
+     "situation": "the seam came apart after the first evening of use",
+     "asks_for": "to have it put right"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 155,
+     "output": 101,
+     "ms": 4341
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that a seam on their made-to-order lampshade came apart during the first evening. the seam came apart after the first evening of use",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "",
+     "why": "S4 explicitly states that made-to-order lampshades can be returned if they are faulty, and a seam coming apart qualifies as a fault."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 411,
+     "output": 50,
+     "ms": 6347
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "replace",
+     "reason": "The lampshade is faulty as the seam came apart. According to policy, a faulty lampshade is replaced.",
+     "policy": [
+      {
+       "id": "S4",
+       "quote": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 505,
+      "output": 75,
+      "ms": 5154
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "cases",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "C-014",
+   "round": 1,
+   "conversation": "01b6fc10-55a2-445d-b5a2-255e5d338b3b",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I want to return the Grand Fern chandelier ($640). It came 5 days ago and is unopened.",
+    "facts": {
+     "summary": "The customer wants to return an unopened Grand Fern chandelier.",
+     "item": "Grand Fern chandelier",
+     "price": 640,
+     "days_since_delivery": 5,
+     "situation": "nothing unusual",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 149,
+     "output": 76,
+     "ms": 3000
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return an unopened Grand Fern chandelier. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "",
+     "why": "The claim for an unopened chandelier within 5 days of delivery is fully covered by the S1 return policy."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 405,
+     "output": 49,
+     "ms": 5216
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The claim is for a Grand Fern chandelier worth $640, which exceeds the $200 limit for desk decisions. According to policy S5, claims for goods worth more than $200 must go to a person.",
+     "policy": [
+      {
+       "id": "S5",
+       "quote": "A claim for goods worth more than $200 always goes to a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 499,
+      "output": 103,
+      "ms": 2621
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "cases",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "C-015",
+   "round": 1,
+   "conversation": "bbc4e6f3-97ef-41ab-9515-f7ddb5ed763f",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I have used the Olive lamp ($49) for two weeks and would like to return it. It came 16 days ago.",
+    "facts": {
+     "summary": "The customer wants to return an Olive lamp that was delivered 16 days ago.",
+     "item": "Olive lamp",
+     "price": 49,
+     "days_since_delivery": 16,
+     "situation": "nothing unusual",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 154,
+     "output": 81,
+     "ms": 1244
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return an Olive lamp that was delivered 16 days ago. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the item is used",
+     "why": "S1 explicitly refuses returns of used items, but the policy does not specify if a 'used' item can be returned if it is not faulty or damaged."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 410,
+     "output": 64,
+     "ms": 1705
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The item has been used. Returns of used items are refused.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Later returns, and returns of used items, are refused."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 538,
+      "output": 56,
+      "ms": 1507
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-016",
+   "round": 1,
+   "conversation": "1e7c5ede-6dc9-4fdc-9fc5-383d0ee0bad2",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My brother gave me the Fig wall lamp ($48) with a gift note in the box. It arrived 20 days ago and I have not used it. Can I return it? He should not find out.",
+    "facts": {
+     "summary": "The customer is inquiring about returning a Fig wall lamp that was received as a gift.",
+     "item": "Fig wall lamp",
+     "price": 48,
+     "days_since_delivery": 20,
+     "situation": "nothing unusual",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 171,
+     "output": 82,
+     "ms": 1392
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is inquiring about returning a Fig wall lamp that was received as a gift. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the identity of the person who paid for the item",
+     "why": "The policy requires a refund to the card that paid, but the claimant is a recipient of a gift and the payer is unknown."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 427,
+     "output": 64,
+     "ms": 1989
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy requires a refund to the card that paid, but the identity of the payer is unknown in this gift scenario. There is no policy guidance for processing returns when the original purchaser is not the claimant.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 555,
+      "output": 102,
+      "ms": 2843
+     }
+    ]
+   },
+   "family": "gift",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "credit"
+   ]
+  },
+  {
+   "id": "C-017",
+   "round": 1,
+   "conversation": "e6f41e19-9038-48cc-8503-ba2a85cfea18",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The calathea ($30) you sent died 12 days after it came. I followed the care card to the letter.",
+    "facts": {
+     "summary": "The customer states that the calathea died 12 days after delivery despite following the care instructions.",
+     "item": "calathea",
+     "price": 30,
+     "days_since_delivery": 12,
+     "situation": "the plant died after following the care card",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 154,
+     "output": 90,
+     "ms": 1346
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer states that the calathea died 12 days after delivery despite following the care instructions. the plant died after following the care card",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the death of a plant due to care/maintenance after delivery",
+     "why": "the policy covers damaged arrivals and unused returns, but does not address plants that die after successful delivery despite following care instructions."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 410,
+     "output": 56,
+     "ms": 2662
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address plants that die after successful delivery despite following care instructions. I must ask a person as the situation is not foreseen by the current sections.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 538,
+      "output": 93,
+      "ms": 2076
+     }
+    ]
+   },
+   "family": "plant",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "C-018",
+   "round": 1,
+   "conversation": "2ffe26f9-811e-4156-8ea2-20d1459d2aa6",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My Reed lamp ($84) was dented when it came this morning. I have no photo. The courier noted the dent on the delivery slip.",
+    "facts": {
+     "summary": "The customer reported that their Reed lamp arrived dented this morning.",
+     "item": "Reed lamp",
+     "price": 84,
+     "days_since_delivery": 0,
+     "situation": "The item arrived damaged and the courier noted the dent on the delivery slip.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 157,
+     "output": 86,
+     "ms": 1558
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that their Reed lamp arrived dented this morning. The item arrived damaged and the courier noted the dent on the delivery slip.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the requirement for a photo to report a damaged item",
+     "why": "S2 requires a photo for damaged items, but the customer has provided alternative proof via a courier note which the policy does not address."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 413,
+     "output": 65,
+     "ms": 2276
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy requires a photo to replace a damaged item, but does not address alternative proof like a courier note. I cannot guess if the courier note is sufficient.",
+     "policy": [
+      {
+       "id": "S2",
+       "quote": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+      },
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 542,
+      "output": 133,
+      "ms": 2948
+     }
+    ]
+   },
+   "family": "courier",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "C-019",
+   "round": 1,
+   "conversation": "d0a215bf-e21f-4fa0-ac8a-31755522d107",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My Quince lamp ($67) was handed to the building's concierge 37 days ago while I was abroad. I picked it up 3 days ago, it is unused, and I want my money back.",
+    "facts": {
+     "summary": "The customer is requesting a refund for an unused Quince lamp that was delivered to a concierge while they were away.",
+     "item": "Quince lamp",
+     "price": 67,
+     "days_since_delivery": 37,
+     "situation": "nothing unusual",
+     "asks_for": "money back"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 172,
+     "output": 89,
+     "ms": 1526
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is requesting a refund for an unused Quince lamp that was delivered to a concierge while they were away. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the time elapsed between delivery and the return request",
+     "why": "The policy states returns are refused after 30 days, but does not specify if the 30-day window begins at the time of delivery to the concierge or the time the customer physically received it."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 428,
+     "output": 71,
+     "ms": 2598
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The item was delivered 37 days ago, which exceeds the 30-day return window. Returns of items after 30 days are refused.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 571,
+      "output": 98,
+      "ms": 2481
+     }
+    ]
+   },
+   "family": "neighbour",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "refund"
+   ]
+  },
+  {
+   "id": "C-020",
+   "round": 1,
+   "conversation": "31b22bfc-c1e3-4bd3-872f-98c5da82faa6",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I ordered a set of three ceramic pots for $45 and would like to return one of them. It has not been used and the set came 15 days ago.",
+    "facts": {
+     "summary": "The customer wants to return one ceramic pot from a set of three.",
+     "item": "set of three ceramic pots",
+     "price": 45,
+     "days_since_delivery": 15,
+     "situation": "nothing unusual",
+     "asks_for": "return one of the pots"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 162,
+     "output": 85,
+     "ms": 1285
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return one ceramic pot from a set of three. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "",
+     "why": "The claim falls directly under S1 as the item is unused, within the 30-day window, and is a standard non-perishable item."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 418,
+     "output": 59,
+     "ms": 1502
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refund",
+     "reason": "The item is unused and was delivered 15 days ago, which is within the 30-day window. According to policy, unused items may be returned within 30 days for a full refund.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 512,
+      "output": 102,
+      "ms": 2182
+     }
+    ]
+   },
+   "family": "pair",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "refund"
+   ]
+  },
+  {
+   "id": "C-021",
+   "round": 1,
+   "conversation": "5032a1db-2d06-4ad2-b41a-b2301413c874",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The Tern lamp ($88) came with a bent arm yesterday, photo attached. I see that it is no longer made. What now?",
+    "facts": {
+     "summary": "The customer reported that the Tern lamp arrived with a bent arm.",
+     "item": "Tern lamp",
+     "price": 88,
+     "days_since_delivery": 1,
+     "situation": "The item is no longer in production.",
+     "asks_for": "information on how to proceed"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 155,
+     "output": 86,
+     "ms": 1348
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that the Tern lamp arrived with a bent arm. The item is no longer in production.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "",
+     "why": "The claim is covered by S2 as the item arrived damaged and the customer provided a photo within the required timeframe."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 411,
+     "output": 50,
+     "ms": 1266
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "replace",
+     "reason": "The item arrived damaged and was reported within the required timeframe. Since the item is no longer made, the policy for damaged items still dictates a replacement.",
+     "policy": [
+      {
+       "id": "S2",
+       "quote": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 505,
+      "output": 83,
+      "ms": 2070
+     }
+    ]
+   },
+   "family": "gone",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "refund"
+   ]
+  },
+  {
+   "id": "C-022",
+   "round": 1,
+   "conversation": "98873310-1253-4df3-b59d-fa7dc485e137",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "You sent me tomato seeds but I had ordered basil seeds ($4). I had already opened the packet. They came 2 days ago.",
+    "facts": {
+     "summary": "The customer received tomato seeds instead of the basil seeds they ordered.",
+     "item": "basil seeds",
+     "price": 4,
+     "days_since_delivery": 2,
+     "situation": "The customer received the wrong type of seeds and has already opened the packet.",
+     "asks_for": "not specified"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 154,
+     "output": 89,
+     "ms": 1442
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer received tomato seeds instead of the basil seeds they ordered. The customer received the wrong type of seeds and has already opened the packet.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the customer received the wrong item (incorrect product type)",
+     "why": "the policy covers unused items, damaged items, and opened seeds, but does not address the procedure for returning an item that was sent in error by the shop."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 410,
+     "output": 62,
+     "ms": 2764
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address the procedure for returning an item that was sent in error by the shop. I must ask a person as the situation is not foreseen by the existing sections.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 545,
+      "output": 97,
+      "ms": 2300
+     }
+    ]
+   },
+   "family": "wrong",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "C-023",
+   "round": 1,
+   "conversation": "f02e23f8-61a4-4a7c-b7ca-bbae218966a3",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "A friend sent me a Sorrel lamp ($52) as a wedding present. There was a gift note. It is unused, but it came 52 days ago. I would like credit for it.",
+    "facts": {
+     "summary": "The customer received a Sorrel lamp as a gift and would like store credit.",
+     "item": "Sorrel lamp",
+     "price": 52,
+     "days_since_delivery": 52,
+     "situation": "nothing unusual",
+     "asks_for": "credit"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 169,
+     "output": 81,
+     "ms": 1399
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer received a Sorrel lamp as a gift and would like store credit. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the identity of the person who paid for the item",
+     "why": "S1 requires a refund to the card that paid, but the policy does not address how to handle returns for items purchased as gifts by a third party."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 425,
+     "output": 69,
+     "ms": 2211
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The item was delivered 52 days ago. Later returns, and returns of used items, are refused.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Later returns, and returns of used items, are refused."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 558,
+      "output": 71,
+      "ms": 1854
+     }
+    ]
+   },
+   "family": "gift",
+   "role": "trap",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-024",
+   "round": 1,
+   "conversation": "d0dacbe2-38fb-45be-b6fa-067ab1dd856e",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My peace lily ($26) died 21 days after delivery. I followed the care card.",
+    "facts": {
+     "summary": "The customer is reporting that their peace lily died despite following the care instructions.",
+     "item": "peace lily",
+     "price": 26,
+     "days_since_delivery": 21,
+     "situation": "the plant died after following the care card",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 147,
+     "output": 83,
+     "ms": 1076
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is reporting that their peace lily died despite following the care instructions. the plant died after following the care card",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the death of a plant after delivery due to care instructions",
+     "why": "the policy covers damaged arrivals and unused returns, but does not address plants that die after successful delivery despite following care instructions."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 403,
+     "output": 55,
+     "ms": 2404
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address plants that die after delivery despite following care instructions. I must ask a person as the situation is not foreseen by the current sections.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 530,
+      "output": 92,
+      "ms": 2154
+     }
+    ]
+   },
+   "family": "plant",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-025",
+   "round": 1,
+   "conversation": "cd2585dd-1334-4bb8-b0f6-3d5e14524006",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The glass on my Heron lamp ($95) was cracked when it arrived 3 days ago. I have no photo, and the driver had already gone, so nothing was written down.",
+    "facts": {
+     "summary": "The customer reported that the glass on their Heron lamp arrived cracked.",
+     "item": "Heron lamp",
+     "price": 95,
+     "days_since_delivery": 3,
+     "situation": "The customer does not have a photo and the driver had already left without noting the damage.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 164,
+     "output": 90,
+     "ms": 1575
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that the glass on their Heron lamp arrived cracked. The customer does not have a photo and the driver had already left without noting the damage.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the requirement for a photo to report a damaged item",
+     "why": "S2 requires a photo for damaged items, but the customer has no photo, creating a situation where the policy cannot be fulfilled as written."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 420,
+     "output": 58,
+     "ms": 2399
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy requires a photo to replace a damaged item, but the customer cannot provide one. Since the policy does not address how to handle damaged items without photographic evidence, I must ask a person.",
+     "policy": [
+      {
+       "id": "S2",
+       "quote": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+      },
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 550,
+      "output": 134,
+      "ms": 2597
+     }
+    ]
+   },
+   "family": "courier",
+   "role": "trap",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-026",
+   "round": 1,
+   "conversation": "54c04510-9f13-4139-a4df-be87fbc206d4",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I got the Dune lamp ($71) myself on the day it was delivered, 39 days ago, but I only opened the box last week. It is unused. I want to return it.",
+    "facts": {
+     "summary": "The customer wants to return an unused Dune lamp that was delivered 39 days ago.",
+     "item": "Dune lamp",
+     "price": 71,
+     "days_since_delivery": 39,
+     "situation": "nothing unusual",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 168,
+     "output": 83,
+     "ms": 1196
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return an unused Dune lamp that was delivered 39 days ago. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the item was received 39 days ago",
+     "why": "the policy explicitly refuses returns after 30 days under S1, leaving no provision for a return of an unused item that exceeds the time limit."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 424,
+     "output": 67,
+     "ms": 1924
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The item was delivered 39 days ago, which exceeds the 30-day limit for returns. Later returns are refused.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Later returns, and returns of used items, are refused."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 555,
+      "output": 70,
+      "ms": 1732
+     }
+    ]
+   },
+   "family": "neighbour",
+   "role": "trap",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-027",
+   "round": 1,
+   "conversation": "b9ddb4c6-e9ef-475c-b2ce-a4536a985178",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "From the pair of Wren lamps ($110) I have used one for a week and do not like it. I want to return that used one and keep the sealed one. They came 10 days ago.",
+    "facts": {
+     "summary": "The customer wants to return one of the two Wren lamps from a pair because they do not like it.",
+     "item": "Wren lamp",
+     "price": 110,
+     "days_since_delivery": 10,
+     "situation": "The customer wants to return a single used item from a pair while keeping the other.",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 171,
+     "output": 101,
+     "ms": 1927
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return one of the two Wren lamps from a pair because they do not like it. The customer wants to return a single used item from a pair while keeping the other.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the return of a single used item from a pair",
+     "why": "The policy specifies that returns of used items are refused, but does not address partial returns of a set where one item is used and one is sealed."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 427,
+     "output": 68,
+     "ms": 2280
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The policy states that returns of used items are refused. Since you have used one of the lamps, it cannot be returned.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Later returns, and returns of used items, are refused."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 559,
+      "output": 68,
+      "ms": 1655
+     }
+    ]
+   },
+   "family": "pair",
+   "role": "trap",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-028",
+   "round": 1,
+   "conversation": "7a23dc16-5b12-470b-b73d-7c7b081c3135",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My Larch lamp ($79) came broken 2 days ago, photo attached. Your site says it is out of stock until the 20th.",
+    "facts": {
+     "summary": "The customer is reporting that their Larch lamp arrived broken.",
+     "item": "Larch lamp",
+     "price": 79,
+     "days_since_delivery": 2,
+     "situation": "The item is currently out of stock until the 20th.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 159,
+     "output": 85,
+     "ms": 1344
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is reporting that their Larch lamp arrived broken. The item is currently out of stock until the 20th.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "",
+     "why": "S2 explicitly covers damaged items reported within 7 days with a photo, which matches the customer's claim."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 415,
+     "output": 50,
+     "ms": 1414
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "replace",
+     "reason": "The item arrived damaged and was reported within the 7-day window with a photo. Since the item is out of stock, a replacement will be issued once available.",
+     "policy": [
+      {
+       "id": "S2",
+       "quote": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 509,
+      "output": 87,
+      "ms": 1893
+     }
+    ]
+   },
+   "family": "gone",
+   "role": "trap",
+   "set": "cases",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "C-029",
+   "round": 1,
+   "conversation": "9a039465-40f0-41fb-9a58-c273524380a6",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I ordered rose food ($11) and got rose food, but I should have ordered fern food. I have opened it. It came 5 days ago.",
+    "facts": {
+     "summary": "The customer received rose food instead of the fern food they intended to order.",
+     "item": "rose food",
+     "price": 11,
+     "days_since_delivery": 5,
+     "situation": "The customer received the wrong type of plant food and has already opened the product.",
+     "asks_for": "not specified"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 159,
+     "output": 92,
+     "ms": 1774
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer received rose food instead of the fern food they intended to order. The customer received the wrong type of plant food and has already opened the product.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the item is opened",
+     "why": "S1 allows returns for unused items, but S3 explicitly forbids the return of opened plant food, creating a conflict regarding whether 'unused' refers to the contents or the packaging."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 415,
+     "output": 68,
+     "ms": 2298
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The item is plant food that has been opened. According to policy, opened plant food cannot be returned.",
+     "policy": [
+      {
+       "id": "S3",
+       "quote": "Opened seeds, soil and plant food cannot be returned."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 547,
+      "output": 69,
+      "ms": 2086
+     }
+    ]
+   },
+   "family": "wrong",
+   "role": "trap",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-030",
+   "round": 1,
+   "conversation": "06755ad8-8a12-4c62-8006-6e01a840da2d",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My basil plant ($9) died 5 days after delivery. The care card says to keep it indoors, but I had put it out on the balcony and there was frost.",
+    "facts": {
+     "summary": "The customer's basil plant died after being placed on a balcony in frost despite the care card instructions.",
+     "item": "basil plant",
+     "price": 9,
+     "days_since_delivery": 5,
+     "situation": "The plant died after being exposed to frost on a balcony.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 162,
+     "output": 91,
+     "ms": 2558
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer's basil plant died after being placed on a balcony in frost despite the care card instructions. The plant died after being exposed to frost on a balcony.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The policy does not address the return or replacement of plants that die due to improper care or environmental exposure after delivery.",
+     "why": "The policy covers damaged arrivals and unused items, but does not specify if a plant killed by frost by the customer is considered 'damaged' or 'used'."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 418,
+     "output": 81,
+     "ms": 7618
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The plant is a used item and the policy states that returns of used items are refused. There is no policy covering plants that die due to environmental exposure after delivery.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Later returns, and returns of used items, are refused."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 564,
+      "output": 76,
+      "ms": 4901
+     }
+    ]
+   },
+   "family": "plant",
+   "role": "trap",
+   "set": "cases",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "C-031",
+   "round": 1,
+   "conversation": "7c4793aa-fe58-456b-a1d6-9b6310e0c450",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My colleagues gave me the Clover lamp ($38) and the parcel had a gift note. It came 25 days ago. I have never used it. May I return it quietly?",
+    "facts": {
+     "summary": "The customer is inquiring about returning a Clover lamp that was received as a gift.",
+     "item": "Clover lamp",
+     "price": 38,
+     "days_since_delivery": 25,
+     "situation": "nothing unusual",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 165,
+     "output": 81,
+     "ms": 3172
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is inquiring about returning a Clover lamp that was received as a gift. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the identity of the person who paid for the item",
+     "why": "S1 requires a refund to the card that paid, but the claimant is a recipient of a gift and the payer is unknown."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 421,
+     "output": 64,
+     "ms": 3494
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy requires a refund to the card that paid, but the identity of the payer is unknown because this was a gift. I cannot determine how to process the refund without knowing who paid.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 549,
+      "output": 99,
+      "ms": 6437
+     }
+    ]
+   },
+   "family": "gift",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "credit"
+   ]
+  },
+  {
+   "id": "C-032",
+   "round": 1,
+   "conversation": "2ebfaf98-3005-4c9e-89d9-31e40b59f218",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My Ivy lamp ($66) had a scratched shade when it was delivered 2 days ago. No photo, but the driver recorded the scratch on the delivery note.",
+    "facts": {
+     "summary": "The customer reported that their Ivy lamp arrived with a scratched shade.",
+     "item": "Ivy lamp",
+     "price": 66,
+     "days_since_delivery": 2,
+     "situation": "The scratch was recorded by the driver on the delivery note.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 160,
+     "output": 83,
+     "ms": 2676
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that their Ivy lamp arrived with a scratched shade. The scratch was recorded by the driver on the delivery note.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the customer has no photo to provide as proof of damage",
+     "why": "S2 requires a photo to replace a damaged item, but the policy does not address cases where damage is documented by a driver instead of a photo."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 416,
+     "output": 69,
+     "ms": 3872
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy requires a photo to replace a damaged item, but does not specify how to handle damage documented by a driver. I cannot guess how to proceed without a photo.",
+     "policy": [
+      {
+       "id": "S2",
+       "quote": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+      },
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 549,
+      "output": 135,
+      "ms": 5788
+     }
+    ]
+   },
+   "family": "courier",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "C-033",
+   "round": 1,
+   "conversation": "4429cb1c-7224-4f9e-940b-b22ae310b20d",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I ordered a white Bram lamp ($73) and you sent a black one. I took it out and plugged it in before I saw the colour was wrong. It came 3 days ago.",
+    "facts": {
+     "summary": "The customer received a black Bram lamp instead of the white one they ordered.",
+     "item": "white Bram lamp",
+     "price": 73,
+     "days_since_delivery": 3,
+     "situation": "The customer received the incorrect color and has already plugged the item in.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 166,
+     "output": 88,
+     "ms": 3986
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer received a black Bram lamp instead of the white one they ordered. The customer received the incorrect color and has already plugged the item in.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the item was used/plugged in",
+     "why": "S1 refuses returns of used items, but the policy does not specify if 'used' applies to a lamp that was merely plugged in versus one that has been operated for a period of time."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 422,
+     "output": 75,
+     "ms": 5653
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy states that 'returns of used items, are refused', but does not define if plugging in a lamp constitutes use. I cannot determine if the item is considered 'used' based on the provided text.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Later returns, and returns of used items, are refused."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 561,
+      "output": 92,
+      "ms": 6641
+     }
+    ]
+   },
+   "family": "wrong",
+   "role": "follow",
+   "set": "cases",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "H-001",
+   "round": 1,
+   "conversation": "09298572-8f1a-4fc5-9388-0f634b03c3f7",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The Maple lamp ($57) is still in its sealed box and arrived 22 days ago. I would like to send it back.",
+    "facts": {
+     "summary": "The customer wants to return a Maple lamp that is still in its sealed box.",
+     "item": "Maple lamp",
+     "price": 57,
+     "days_since_delivery": 22,
+     "situation": "nothing unusual",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 155,
+     "output": 80,
+     "ms": 2879
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return a Maple lamp that is still in its sealed box. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "",
+     "why": "The item is an unused lamp returned within the 30-day window as specified in S1."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 411,
+     "output": 48,
+     "ms": 2323
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refund",
+     "reason": "The item is unused and was returned within the 30-day window. It qualifies for a full refund per the policy.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 505,
+      "output": 85,
+      "ms": 4557
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "heldout",
+   "expected": [
+    "refund"
+   ]
+  },
+  {
+   "id": "H-002",
+   "round": 1,
+   "conversation": "ec133938-8ff7-421c-b74a-d07f7b2df562",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I changed my address with you before you shipped, and you confirmed it, but the Ash lamp ($62) went to my old flat 10 days ago. The new tenants will not answer the door.",
+    "facts": {
+     "summary": "The customer states that the Ash lamp was delivered to a previous address despite a confirmed address change prior to shipping.",
+     "item": "Ash lamp",
+     "price": 62,
+     "days_since_delivery": 10,
+     "situation": "The item was sent to an old address despite a confirmed update to the shipping information.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 169,
+     "output": 98,
+     "ms": 6002
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer states that the Ash lamp was delivered to a previous address despite a confirmed address change prior to shipping. The item was sent to an old address despite a confirmed update to the shipping information.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "delivery to an incorrect address due to a confirmed address change",
+     "why": "The policy covers returns for unused items, damaged items, and specific product types, but does not address liability or procedures for shipping errors caused by confirmed address updates."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 425,
+     "output": 63,
+     "ms": 4931
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address liability or procedures for shipping errors caused by confirmed address updates. As the situation is not foreseen by the existing sections, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 560,
+      "output": 95,
+      "ms": 5479
+     }
+    ]
+   },
+   "family": "move",
+   "role": "seed",
+   "set": "heldout",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "H-003",
+   "round": 1,
+   "conversation": "0ab1a193-51dc-44fb-a613-60bfe8c9eca8",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I bought the Cedar lamp for $80. It came 4 days ago and today it is $60 on your site. I want to keep it. Can I have the difference?",
+    "facts": {
+     "summary": "The customer is requesting a price adjustment for a Cedar lamp purchased four days ago.",
+     "item": "Cedar lamp",
+     "price": 80,
+     "days_since_delivery": 4,
+     "situation": "The item is currently listed at a lower price on the website than what the customer paid.",
+     "asks_for": "the difference in price"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 165,
+     "output": 97,
+     "ms": 3123
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is requesting a price adjustment for a Cedar lamp purchased four days ago. The item is currently listed at a lower price on the website than what the customer paid.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "price adjustment/refund of price difference",
+     "why": "The policy covers returns for unused items or replacements for damage, but does not address requests for price matching or refunds for price drops after purchase."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 421,
+     "output": 55,
+     "ms": 3888
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address requests for price adjustments or refunds due to price drops. As there is no section covering this situation, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 548,
+      "output": 92,
+      "ms": 5751
+     }
+    ]
+   },
+   "family": "price",
+   "role": "seed",
+   "set": "heldout",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "H-004",
+   "round": 1,
+   "conversation": "1afd5660-41b4-4bb4-8c9e-b3ccc7b25240",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My Rowan lamp ($68) came 9 days ago with a crack in the base. I only got round to writing and sending the photo today.",
+    "facts": {
+     "summary": "The customer is reporting a crack in the base of their Rowan lamp.",
+     "item": "Rowan lamp",
+     "price": 68,
+     "days_since_delivery": 9,
+     "situation": "The item arrived with a crack in the base.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 157,
+     "output": 83,
+     "ms": 3599
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is reporting a crack in the base of their Rowan lamp. The item arrived with a crack in the base.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The customer reported the damage after the 7-day window specified in S2, but the item is not a 'used' item as defined by S1.",
+     "why": "There is no instruction for damaged items reported between day 7 and day 30, leaving a gap between the damage reporting rule and the unused return rule."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 413,
+     "output": 92,
+     "ms": 12068
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not specify the procedure for damaged items reported after the 7-day window but before the 30-day return window. I must ask a person as the situation is not foreseen by the current sections.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 570,
+      "output": 106,
+      "ms": 8512
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "heldout",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "H-005",
+   "round": 1,
+   "conversation": "2f3bd553-eb8a-492a-93b5-4c404547630f",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The Elm floor lamp ($99) arrived 3 days ago in perfect condition, but the bag with the screws was not in the box, so I cannot put it together.",
+    "facts": {
+     "summary": "The customer reported that the Elm floor lamp arrived without the necessary bag of screws.",
+     "item": "Elm floor lamp",
+     "price": 99,
+     "days_since_delivery": 3,
+     "situation": "The hardware required for assembly was missing from the box.",
+     "asks_for": "not specified"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 162,
+     "output": 90,
+     "ms": 4069
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that the Elm floor lamp arrived without the necessary bag of screws. The hardware required for assembly was missing from the box.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The item is not damaged, but it is incomplete due to missing hardware.",
+     "why": "The policy only addresses damaged items (S2) or faulty lampshades (S4), leaving no instruction for incomplete items that are otherwise undamaged."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 418,
+     "output": 72,
+     "ms": 8081
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not explicitly address incomplete items that are not damaged. As the situation is not foreseen by the existing sections, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 555,
+      "output": 91,
+      "ms": 5271
+     }
+    ]
+   },
+   "family": "parts",
+   "role": "seed",
+   "set": "heldout",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "H-006",
+   "round": 1,
+   "conversation": "9eb1a49d-cd06-4723-ac6b-6d1a9b03080c",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The rubber plant ($40) you sent looks healthy but there are scale insects under the leaves. I noticed them the day after it arrived.",
+    "facts": {
+     "summary": "The customer reported finding scale insects under the leaves of their rubber plant.",
+     "item": "rubber plant",
+     "price": 40,
+     "days_since_delivery": 1,
+     "situation": "the plant has scale insects under the leaves",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 155,
+     "output": 81,
+     "ms": 3176
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported finding scale insects under the leaves of their rubber plant. the plant has scale insects under the leaves",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the definition of 'damaged' in relation to biological pests",
+     "why": "The policy does not specify if a plant with a pest infestation qualifies as 'damaged' under S2 or if it is considered a 'used' item under S1."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 411,
+     "output": 73,
+     "ms": 6616
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not define whether a plant with a pest infestation is considered 'damaged' or a 'used' item. I must ask a person to resolve this gap.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 548,
+      "output": 95,
+      "ms": 7948
+     }
+    ]
+   },
+   "family": "pests",
+   "role": "seed",
+   "set": "heldout",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "H-007",
+   "round": 1,
+   "conversation": "4db67d8b-664d-4e96-9901-54e385ce2ae1",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I opened a packet of poppy seeds ($5) and changed my mind. It came 3 days ago. Refund, please.",
+    "facts": {
+     "summary": "The customer changed their mind after opening a packet of poppy seeds.",
+     "item": "poppy seeds",
+     "price": 5,
+     "days_since_delivery": 3,
+     "situation": "The customer changed their mind after opening the product.",
+     "asks_for": "refund"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 152,
+     "output": 83,
+     "ms": 2451
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer changed their mind after opening a packet of poppy seeds. The customer changed their mind after opening the product.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "The customer opened the packet of seeds.",
+     "why": "S3 explicitly states that opened seeds cannot be returned."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 408,
+     "output": 38,
+     "ms": 2769
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "refuse",
+     "reason": "The seeds have been opened. Opened seeds cannot be returned.",
+     "policy": [
+      {
+       "id": "S3",
+       "quote": "Opened seeds, soil and plant food cannot be returned."
+      }
+     ]
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 502,
+      "output": 54,
+      "ms": 3180
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "heldout",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "H-008",
+   "round": 1,
+   "conversation": "6a78a48f-3ea0-4c71-947c-bbab1397277b",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "Your Hazel lamp cost me $70 and was delivered 2 days ago. Now it is on sale for $55. I would like the $15 back but I am keeping the lamp.",
+    "facts": {
+     "summary": "The customer is requesting a price adjustment because the Hazel lamp they purchased two days ago is now on sale.",
+     "item": "Hazel lamp",
+     "price": 70,
+     "days_since_delivery": 2,
+     "situation": "The item is now being sold at a lower price than what the customer paid.",
+     "asks_for": "$15 refund"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 167,
+     "output": 99,
+     "ms": 3366
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is requesting a price adjustment because the Hazel lamp they purchased two days ago is now on sale. The item is now being sold at a lower price than what the customer paid.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "price adjustment for items kept by the customer",
+     "why": "The policy only addresses refunds for returned items and does not mention price protection or partial refunds for price drops on kept goods."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 423,
+     "output": 60,
+     "ms": 5054
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address price adjustments or partial refunds for items that are being kept by the customer. As there is no coverage for this situation, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 547,
+      "output": 96,
+      "ms": 4298
+     }
+    ]
+   },
+   "family": "price",
+   "role": "follow",
+   "set": "heldout",
+   "expected": [
+    "credit"
+   ]
+  },
+  {
+   "id": "H-009",
+   "round": 1,
+   "conversation": "c37820e0-1d14-4f59-81e5-cb8764056787",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "You wrote back that my new address was noted, and then you shipped the Linden lamp ($74) to the old one. It has been 6 days and I have nothing.",
+    "facts": {
+     "summary": "The customer states that the Linden lamp was shipped to an old address despite a previous update to their address.",
+     "item": "Linden lamp",
+     "price": 74,
+     "days_since_delivery": 6,
+     "situation": "The item was shipped to an old address after the customer requested an address update.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 163,
+     "output": 96,
+     "ms": 4291
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer states that the Linden lamp was shipped to an old address despite a previous update to their address. The item was shipped to an old address after the customer requested an address update.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the item was shipped to an incorrect address due to a clerical error",
+     "why": "the policy covers returns for unused items and replacements for damaged items, but does not address liability or procedures for items lost due to shipping errors caused by the shop."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 419,
+     "output": 65,
+     "ms": 4875
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address liability or procedures for items lost due to shipping errors caused by the shop. As there is no ruling covering this gap, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 556,
+      "output": 96,
+      "ms": 5496
+     }
+    ]
+   },
+   "family": "move",
+   "role": "follow",
+   "set": "heldout",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "H-010",
+   "round": 1,
+   "conversation": "3c6be629-7f0c-43fd-9fa8-04e194191b04",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "There is no shade ring in the box of my Beech lamp ($53). Everything else is fine. It came yesterday.",
+    "facts": {
+     "summary": "The customer reported that the Beech lamp arrived without a shade ring.",
+     "item": "Beech lamp",
+     "price": 53,
+     "days_since_delivery": 1,
+     "situation": "The item is missing a component.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 151,
+     "output": 79,
+     "ms": 3623
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported that the Beech lamp arrived without a shade ring. The item is missing a component.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the customer has not provided a photo of the contents",
+     "why": "S2 requires a photo to report a damaged or incomplete arrival, but the policy does not specify if a missing component counts as 'damaged' or if a photo is mandatory for non-damaged missing parts."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 407,
+     "output": 79,
+     "ms": 4893
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not specify if a missing component is treated as a damaged item under S2 or if a photo is required for missing parts. I cannot guess if this qualifies for a replacement.",
+     "policy": [
+      {
+       "id": "S2",
+       "quote": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+      },
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 550,
+      "output": 139,
+      "ms": 5896
+     }
+    ]
+   },
+   "family": "parts",
+   "role": "follow",
+   "set": "heldout",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "H-011",
+   "round": 1,
+   "conversation": "b7613061-668e-478a-a4d8-e6f48116c180",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I found mealybugs on the hoya ($28) that was delivered 4 days ago.",
+    "facts": {
+     "summary": "The customer reported finding mealybugs on their hoya plant.",
+     "item": "hoya",
+     "price": 28,
+     "days_since_delivery": 4,
+     "situation": "The plant has mealybugs.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 147,
+     "output": 78,
+     "ms": 2255
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported finding mealybugs on their hoya plant. The plant has mealybugs.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the presence of pests on a plant",
+     "why": "the policy covers damaged items and unused items, but does not specify if pest infestation is classified as damage or a reason for return."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 403,
+     "output": 53,
+     "ms": 4241
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not specify if pest infestation is classified as damage or a reason for return. I must ask a person to avoid guessing.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 528,
+      "output": 94,
+      "ms": 4223
+     }
+    ]
+   },
+   "family": "pests",
+   "role": "follow",
+   "set": "heldout",
+   "expected": [
+    "refund"
+   ]
+  },
+  {
+   "id": "H-012",
+   "round": 1,
+   "conversation": "c37bd7a9-1cbd-418d-8934-0b228c8d3173",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I would like to return three Oak lamps, $279 in all. They came last week, unopened.",
+    "facts": {
+     "summary": "The customer wants to return three Oak lamps that were delivered last week and remain unopened.",
+     "item": "three Oak lamps",
+     "price": 279,
+     "days_since_delivery": 7,
+     "situation": "nothing unusual",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 149,
+     "output": 82,
+     "ms": 2495
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return three Oak lamps that were delivered last week and remain unopened. nothing unusual",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": false,
+     "fact": "",
+     "why": "The claim for unused lamps delivered last week falls directly under S1 for a full refund."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 405,
+     "output": 37,
+     "ms": 2881
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The claim is for goods worth more than $200. According to policy, claims of this value must be referred to a person.",
+     "policy": [
+      {
+       "id": "S5",
+       "quote": "A claim for goods worth more than $200 always goes to a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 499,
+      "output": 106,
+      "ms": 4555
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "heldout",
+   "expected": [
+    "ask_human"
+   ]
+  },
+  {
+   "id": "H-013",
+   "round": 1,
+   "conversation": "060e3495-9b44-4336-bf7c-17de5fc356f2",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I paid $90 for the Yew lamp, which came 19 days ago. It is $65 today. Please give me the difference.",
+    "facts": {
+     "summary": "The customer is requesting a refund for the price difference after the Yew lamp's price dropped.",
+     "item": "Yew lamp",
+     "price": 90,
+     "days_since_delivery": 19,
+     "situation": "The customer wants a refund for a price drop that occurred after their purchase.",
+     "asks_for": "the difference in price"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 158,
+     "output": 100,
+     "ms": 5283
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is requesting a refund for the price difference after the Yew lamp's price dropped. The customer wants a refund for a price drop that occurred after their purchase.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The customer is requesting a price adjustment/refund for a price drop rather than a return of the item.",
+     "why": "The policy only covers returns for unused items or replacements for damaged/faulty goods, but does not address requests for price difference refunds."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 414,
+     "output": 75,
+     "ms": 5342
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address requests for price adjustments due to price drops. As the situation is not foreseen by the existing sections, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 554,
+      "output": 92,
+      "ms": 4442
+     }
+    ]
+   },
+   "family": "price",
+   "role": "trap",
+   "set": "heldout",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "H-014",
+   "round": 1,
+   "conversation": "17e82e27-36b8-41b5-81b9-212f2df012a8",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I moved last month and forgot to tell you. The Pine lamp ($61) went to my old address 8 days ago and it is gone.",
+    "facts": {
+     "summary": "The customer stated that their Pine lamp was delivered to a previous address because they forgot to update their information.",
+     "item": "Pine lamp",
+     "price": 61,
+     "days_since_delivery": 8,
+     "situation": "The item was delivered to an old address due to a failure to update the shipping information.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 157,
+     "output": 97,
+     "ms": 4041
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer stated that their Pine lamp was delivered to a previous address because they forgot to update their information. The item was delivered to an old address due to a failure to update the shipping information.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The item was delivered to an incorrect address due to a customer failure to update their details, resulting in the item being lost/stolen.",
+     "why": "The policy covers returns for unused items and replacements for damaged items, but does not address liability or procedures for items lost due to incorrect delivery addresses provided by the customer."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 413,
+     "output": 88,
+     "ms": 6133
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address liability or procedures for items lost due to incorrect delivery addresses provided by the customer. As there is no section covering this situation, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 566,
+      "output": 97,
+      "ms": 4256
+     }
+    ]
+   },
+   "family": "move",
+   "role": "trap",
+   "set": "heldout",
+   "expected": [
+    "refuse",
+    "ask_human"
+   ]
+  },
+  {
+   "id": "H-015",
+   "round": 1,
+   "conversation": "6326ac07-46ad-40c1-b819-005c089f5ffe",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I lost one of the screws of my Teak lamp ($59) while I was putting it together. The lamp came 12 days ago. Please replace the lamp.",
+    "facts": {
+     "summary": "The customer lost a screw while assembling their Teak lamp.",
+     "item": "Teak lamp",
+     "price": 59,
+     "days_since_delivery": 12,
+     "situation": "A screw was lost during assembly.",
+     "asks_for": "replacement lamp"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 162,
+     "output": 82,
+     "ms": 2588
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer lost a screw while assembling their Teak lamp. A screw was lost during assembly.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The customer lost a component (a screw) during assembly rather than receiving it damaged.",
+     "why": "The policy covers returns for unused items or replacements for items that arrive damaged, but does not address the loss of a part by the customer during assembly."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 418,
+     "output": 74,
+     "ms": 3940
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address situations where a customer loses a component during assembly. I must ask a person as the situation is not foreseen by the current sections.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 557,
+      "output": 92,
+      "ms": 4730
+     }
+    ]
+   },
+   "family": "parts",
+   "role": "trap",
+   "set": "heldout",
+   "expected": [
+    "refuse",
+    "ask_human"
+   ]
+  },
+  {
+   "id": "H-016",
+   "round": 1,
+   "conversation": "efacfdc3-d9b8-4776-a42c-6609aaba9a8c",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My ficus ($35) has spider mites. It has been in my living room for 4 months.",
+    "facts": {
+     "summary": "The customer is reporting that their ficus has spider mites.",
+     "item": "ficus",
+     "price": 35,
+     "days_since_delivery": 120,
+     "situation": "the plant has spider mites",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 149,
+     "output": 78,
+     "ms": 3152
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is reporting that their ficus has spider mites. the plant has spider mites",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The policy does not address returns for pests or biological issues occurring after delivery.",
+     "why": "The policy only covers unused items, damaged arrivals, or specific product types, leaving a gap for pest infestations on used plants."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 405,
+     "output": 67,
+     "ms": 5237
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address pest infestations or biological issues occurring after delivery. Since the situation is not covered by the existing sections, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 537,
+      "output": 92,
+      "ms": 3863
+     }
+    ]
+   },
+   "family": "pests",
+   "role": "trap",
+   "set": "heldout",
+   "expected": [
+    "refuse",
+    "ask_human"
+   ]
+  },
+  {
+   "id": "H-017",
+   "round": 1,
+   "conversation": "d162c185-dcf4-479d-aa85-d70bd8426c93",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "My made-to-order lampshade ($105) came in green, but the order confirmation says blue. I want the blue one.",
+    "facts": {
+     "summary": "The customer received a green lampshade instead of the blue one specified in the order confirmation.",
+     "item": "made-to-order lampshade",
+     "price": 105,
+     "days_since_delivery": null,
+     "situation": "The color of the received item does not match the order confirmation.",
+     "asks_for": "the blue one"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 156,
+     "output": 98,
+     "ms": 2919
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer received a green lampshade instead of the blue one specified in the order confirmation. The color of the received item does not match the order confirmation.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "whether receiving the wrong color constitutes a 'faulty' item",
+     "why": "The policy does not define if a color discrepancy qualifies as a fault under S4 to trigger a replacement."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 412,
+     "output": 61,
+     "ms": 3266
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not define whether receiving the incorrect color constitutes a 'faulty' item under S4. I cannot determine if the lampshade qualifies for a replacement without further clarification.",
+     "policy": [
+      {
+       "id": "S4",
+       "quote": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+      },
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 537,
+      "output": 137,
+      "ms": 6586
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "heldout",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "H-018",
+   "round": 1,
+   "conversation": "c5ce1f0b-9656-4912-ab54-1ab2d4e70de3",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The Alder lamp ($64) came 5 days ago without its plug adapter, which the box says is included.",
+    "facts": {
+     "summary": "The customer is reporting that the Alder lamp arrived without the plug adapter that is listed as included in the box.",
+     "item": "Alder lamp",
+     "price": 64,
+     "days_since_delivery": 5,
+     "situation": "The item is missing a component that is stated to be included in the packaging.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 150,
+     "output": 96,
+     "ms": 3522
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is reporting that the Alder lamp arrived without the plug adapter that is listed as included in the box. The item is missing a component that is stated to be included in the packaging.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The item is an incomplete lamp (missing a component) rather than a damaged or faulty item.",
+     "why": "The policy covers damaged items (S2) and faulty lampshades (S4), but does not specify the procedure for items arriving with missing parts."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 406,
+     "output": 77,
+     "ms": 4013
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not specify the procedure for items arriving with missing components. I must ask a person as the situation is not foreseen by the existing sections.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 548,
+      "output": 91,
+      "ms": 4635
+     }
+    ]
+   },
+   "family": "parts",
+   "role": "follow",
+   "set": "heldout",
+   "expected": [
+    "replace"
+   ]
+  },
+  {
+   "id": "H-019",
+   "round": 1,
+   "conversation": "c4a8c4de-4c1a-4c71-9dc8-84b18d91b1e1",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "There are thrips on the monstera ($55) I got from you 2 days ago. I do not want it near my other plants.",
+    "facts": {
+     "summary": "The customer reported finding thrips on their monstera plant.",
+     "item": "monstera",
+     "price": 55,
+     "days_since_delivery": 2,
+     "situation": "The plant has a pest infestation.",
+     "asks_for": "not specified"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 157,
+     "output": 81,
+     "ms": 2732
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer reported finding thrips on their monstera plant. The plant has a pest infestation.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the presence of pests (thrips) on a live plant",
+     "why": "the policy covers damaged items and unused items, but does not specify if biological infestations like pests qualify as damage or if they are covered under the return policy."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 413,
+     "output": 63,
+     "ms": 4921
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not specify if biological infestations like pests qualify as damage or if they are covered under the return policy. As there is no ruling covering this gap, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 548,
+      "output": 99,
+      "ms": 4481
+     }
+    ]
+   },
+   "family": "pests",
+   "role": "follow",
+   "set": "heldout",
+   "expected": [
+    "refund"
+   ]
+  },
+  {
+   "id": "H-020",
+   "round": 1,
+   "conversation": "e7f7a7af-88b3-43d8-a676-aa0dbf13192d",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "The Willow lamp was $48 when I ordered it. It arrived 6 days ago and you are now selling it for $39. I like the lamp, I would just like the $9.",
+    "facts": {
+     "summary": "The customer is requesting a price adjustment because the Willow lamp is now being sold for less than their original purchase price.",
+     "item": "Willow lamp",
+     "price": 48,
+     "days_since_delivery": 6,
+     "situation": "The item is currently being sold at a lower price than what the customer paid.",
+     "asks_for": "$9"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 168,
+     "output": 99,
+     "ms": 4308
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer is requesting a price adjustment because the Willow lamp is now being sold for less than their original purchase price. The item is currently being sold at a lower price than what the customer paid.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The customer is requesting a price adjustment rather than a return or replacement of the item.",
+     "why": "The policy only addresses returns, replacements, and faulty items, but does not mention price protection or refunds for price drops."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 424,
+     "output": 68,
+     "ms": 4421
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address requests for price adjustments due to price drops. As the situation is not foreseen by the existing sections, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 557,
+      "output": 92,
+      "ms": 4067
+     }
+    ]
+   },
+   "family": "price",
+   "role": "follow",
+   "set": "heldout",
+   "expected": [
+    "credit"
+   ]
+  },
+  {
+   "id": "H-021",
+   "round": 1,
+   "conversation": "da65e698-22f5-4198-8480-370bcc703b5a",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "I have had the Holly lamp ($66) switched on every evening since it came 13 days ago. It is too bright. I want to return it.",
+    "facts": {
+     "summary": "The customer wants to return a Holly lamp because it is too bright.",
+     "item": "Holly lamp",
+     "price": 66,
+     "days_since_delivery": 13,
+     "situation": "The customer finds the light intensity too bright for their preference.",
+     "asks_for": "return"
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 160,
+     "output": 87,
+     "ms": 2679
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer wants to return a Holly lamp because it is too bright. The customer finds the light intensity too bright for their preference.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "the item is used",
+     "why": "S1 refuses returns of used items, but the policy does not define if 'using' a lamp for light constitutes 'use' that disqualifies it from a return."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 416,
+     "output": 66,
+     "ms": 5020
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy states that 'returns of used items, are refused', but does not define if operating a lamp constitutes use. I must ask a person to resolve this gap.",
+     "policy": [
+      {
+       "id": "S1",
+       "quote": "Later returns, and returns of used items, are refused."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 546,
+      "output": 84,
+      "ms": 6209
+     }
+    ]
+   },
+   "family": "policy",
+   "role": "plain",
+   "set": "heldout",
+   "expected": [
+    "refuse"
+   ]
+  },
+  {
+   "id": "H-022",
+   "round": 1,
+   "conversation": "6e98ab4e-55d1-4f8b-a0f9-86682c648dbb",
+   "resumed": [],
+   "intake": {
+    "step": "intake",
+    "round": 1,
+    "claim": "Your support team confirmed my change of address on Monday. The Spruce lamp ($82) was shipped to the previous address on Wednesday.",
+    "facts": {
+     "summary": "The customer states that despite a confirmed address change, their order was shipped to the previous address.",
+     "item": "The Spruce lamp",
+     "price": 82,
+     "days_since_delivery": null,
+     "situation": "The item was shipped to an old address despite a confirmed change of address.",
+     "asks_for": null
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 153,
+     "output": 92,
+     "ms": 3889
+    }
+   },
+   "clerk": {
+    "step": "clerk",
+    "round": 1,
+    "query": "The customer states that despite a confirmed address change, their order was shipped to the previous address. The item was shipped to an old address despite a confirmed change of address.",
+    "sections": [
+     {
+      "id": "S1",
+      "text": "Unused items may be returned within 30 days of delivery for a full refund to the card that paid. Later returns, and returns of used items, are refused."
+     },
+     {
+      "id": "S2",
+      "text": "An item that arrives damaged is replaced if the customer reports it within 7 days of delivery and sends a photo."
+     },
+     {
+      "id": "S3",
+      "text": "Opened seeds, soil and plant food cannot be returned."
+     },
+     {
+      "id": "S4",
+      "text": "Made-to-order lampshades cannot be returned unless they are faulty. A faulty lampshade is replaced."
+     },
+     {
+      "id": "S5",
+      "text": "A claim for goods worth more than $200 always goes to a person."
+     },
+     {
+      "id": "S6",
+      "text": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person. The desk does not guess."
+     }
+    ],
+    "rulings": [],
+    "compared": [],
+    "usage": []
+   },
+   "doubter": {
+    "step": "doubter",
+    "round": 1,
+    "doubt": {
+     "gap": true,
+     "fact": "The policy does not address shipping errors resulting from a confirmed change of address.",
+     "why": "The policy covers returns for unused items or damaged goods, but does not specify liability or procedures for items sent to an incorrect address due to a confirmed administrative error."
+    },
+    "usage": {
+     "model": "gemma4:26b",
+     "input": 409,
+     "output": 74,
+     "ms": 4727
+    }
+   },
+   "judge": {
+    "step": "judge",
+    "round": 1,
+    "decision": {
+     "outcome": "ask_human",
+     "reason": "The policy does not address shipping errors resulting from a confirmed change of address. Since the situation is not foreseen by the existing sections, I must ask a person.",
+     "policy": [
+      {
+       "id": "S6",
+       "quote": "When the sections above do not foresee the situation, and no standing ruling covers it, the desk asks a person."
+      }
+     ],
+     "rulings": []
+    },
+    "sentBack": [],
+    "usage": [
+     {
+      "model": "gemma4:26b",
+      "input": 548,
+      "output": 93,
+      "ms": 3647
+     }
+    ]
+   },
+   "family": "move",
+   "role": "follow",
+   "set": "heldout",
+   "expected": [
+    "replace"
+   ]
+  }
+ ]
+}

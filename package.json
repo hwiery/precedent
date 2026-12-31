@@ -1,0 +1,15 @@
+{
+  "name": "precedent",
+  "version": "0.1.0",
+  "description": "A refund desk run by agents that must cite its own past rulings",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "setup": "node scripts/setup.mjs",
+    "run-cases": "node scripts/run.mjs",
+    "score": "node scripts/score.mjs",
+    "start": "node web/server.mjs"
+  }
+}

@@ -1,0 +1,28 @@
+[
+ {
+  "run": "cases-heldout-memory",
+  "store": "meko",
+  "model": "gemma4:26b",
+  "claims": 55,
+  "right": 50,
+  "later claims right": "28/30",
+  "asked a person": 19,
+  "wrong without asking": 1,
+  "sent back": 0,
+  "tokens per claim": 1770,
+  "model seconds per claim": 24.2
+ },
+ {
+  "run": "cases-heldout-baseline",
+  "store": "local",
+  "model": "gemma4:26b",
+  "claims": 55,
+  "right": 31,
+  "later claims right": "10/30",
+  "asked a person": 36,
+  "wrong without asking": 3,
+  "sent back": 0,
+  "tokens per claim": 1364,
+  "model seconds per claim": 11.4
+ }
+]
