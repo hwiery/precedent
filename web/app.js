@@ -4,7 +4,7 @@ const NAMES = { refund: 'Refund', credit: 'Store credit', replace: 'Replace', re
 const HEAD = { refund: 'The desk gave the money back', credit: 'The desk gave store credit', replace: 'The desk sent a replacement', refuse: 'The desk said no', ask_human: 'The desk asked a person' };
 const RUNS = { 'cases-heldout-memory': 'With rulings', 'cases-heldout-baseline': 'Without rulings' };
 const data = await (await fetch('data.json')).json();
-const live = await fetch('api/live').then((r) => r.ok, () => false);
+const live = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && await fetch('api/live').then((r) => r.ok, () => false);
 const claims = data.claims.map(shape);
 function shape({ id, steps }) {
   const rounds = [...new Set(steps.filter((s) => s.step === 'judge').map((s) => s.round))].sort();
@@ -72,8 +72,8 @@ function rulings() {
   }).join('');
 }
 function results() {
-  const cols = data.score.length ? Object.keys(data.score[0]).filter((k) => !['store', 'model'].includes(k)) : [];
-  return `<h2>With and without memory</h2><p class="reason">The same claims, model and prompts. One run has the rulings in Meko, the other has the policy only. “Later claims” are the 30 that come after a person has ruled on a similar one.</p><div class="wrap"><table><tr>${cols.map((c, i) => `<th class="${i ? 'n' : ''}">${esc(c[0].toUpperCase() + c.slice(1))}`).join('')}</tr>${data.score.map((r) => `<tr>${cols.map((c, i) => `<td class="${i ? 'n' : ''}">${esc(c === 'run' ? RUNS[r[c]] ?? r[c] : typeof r[c] === 'number' ? r[c].toLocaleString('en') : r[c])}`).join('')}</tr>`).join('')}</table></div>`;
+  const cols = data.score.length ? Object.keys(data.score[0]).filter((k) => !['run', 'store', 'model'].includes(k)) : [];
+  return `<h2>With and without memory</h2><p class="reason">The same claims, model and prompts. One run has the rulings in Meko, the other has the policy only. “Later claims” are the 30 that come after a person has ruled on a similar one.</p><div class="wrap"><table><tr><th>${data.score.map((x) => `<th class="n">${esc(RUNS[x.run] ?? x.run)}`).join('')}</tr>${cols.map((k) => `<tr><td>${esc(k[0].toUpperCase() + k.slice(1))}${data.score.map((x) => `<td class="n">${esc(typeof x[k] === 'number' ? x[k].toLocaleString('en') : x[k])}`).join('')}</tr>`).join('')}</table></div>`;
 }
 function show(move) {
   const [h, sub] = location.hash.slice(1).split('/'), c = claims.find((x) => x.id === h);
@@ -82,7 +82,8 @@ function show(move) {
   $('#sheet').innerHTML = h === 'rulings' ? rulings() : h === 'results' ? results() : claim(pick ?? claims[0]);
   $('#rule')?.addEventListener('submit', (e) => sign(e, c));
   if (move) { $('#sheet').focus({ preventScroll: true }); (sub && document.getElementById(sub) || $('#sheet')).scrollIntoView({ block: sub ? 'center' : 'nearest' }); }
-  $('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  const row = $('[aria-current]'), box = $('#list'); // scroll the list only, not the page
+  if (row) box.scrollTop = row.offsetTop - box.offsetTop - box.clientHeight / 2;
 }
 addEventListener('hashchange', () => show(true));
 show(false);
