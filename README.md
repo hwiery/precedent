@@ -4,6 +4,8 @@ A refund desk run by agents. It can only decide on a rule or a past ruling that 
 
 Shop policies never cover everything. A lamp comes back from someone who got it as a gift; a parcel sat with a neighbour for a month. An agent that guesses gives two customers two answers, and nobody can say why. Precedent asks a person once. The answer becomes a ruling in [Meko](https://mekodata.ai/), every agent on the desk can rely on it, and every decision shows the words it rests on.
 
+[Audit page](https://hwiery.github.io/precedent/) · [Demo video, 1:51](https://hwiery.github.io/precedent/demo/)
+
 Built for ContextCon, challenge 07, *Show Your Work*. The shop, its customers and all claims are invented.
 
 ## One claim, step by step
